@@ -15,15 +15,9 @@ from reviews_api import get_product_rating
 load_dotenv()
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "store.db")
-if not os.path.exists(DB_PATH):
-    from setup_db import create_database
 
-    create_database()
-
-MODEL_NAME = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
-
-llm = ChatGroq(model=MODEL_NAME, temperature=0)
-vision_llm = ChatGroq(model=MODEL_NAME, temperature=0)
+llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
+vision_llm = ChatGroq(model="meta-llama/llama-4-scout-17b-16e-instruct", temperature=0)
 
 
 # ---------------------------------------------------------------------------
