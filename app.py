@@ -3,8 +3,21 @@ import tempfile
 
 import streamlit as st
 from dotenv import load_dotenv
+from streamlit.errors import StreamlitSecretNotFoundError
 
 load_dotenv()
+try:
+    cloud_api_key = st.secrets.get("GROQ_API_KEY")
+    cloud_model = st.secrets.get("GROQ_MODEL")
+except StreamlitSecretNotFoundError:
+    cloud_api_key = None
+    cloud_model = None
+
+if cloud_api_key:
+    os.environ.setdefault("GROQ_API_KEY", cloud_api_key)
+if cloud_model:
+    os.environ.setdefault("GROQ_MODEL", cloud_model)
+
 agent = None
 if os.getenv("GROQ_API_KEY"):
     from shopping_agent import agent
@@ -20,8 +33,8 @@ st.caption("Tell me what you want — I'll search, rate, and order the best matc
 if agent is None:
     st.warning("The app is running, but AI shopping is not enabled yet because GROQ_API_KEY is missing.")
     st.markdown(
-        "Add your Groq API key to a `.env` file in the project folder as "
-        "`GROQ_API_KEY=your_key`, then restart the app. Keep that key private."
+        "For local use, add your key to `.env`. For Streamlit Community Cloud, add "
+        "`GROQ_API_KEY` under your app's Settings → Secrets. Never commit or share the key."
     )
     st.stop()
 

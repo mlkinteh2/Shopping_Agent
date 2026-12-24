@@ -40,6 +40,22 @@ streamlit run app.py
 
 Open the local URL printed by Streamlit, usually <http://localhost:8501>.
 
+## Deploy to Streamlit Community Cloud
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and choose **Create app**.
+2. Select repository `mlkinteh2/Shopping_Agent`, branch `main`, and main file `app.py`.
+3. Before deploying, open **Advanced settings → Secrets** and add your Groq key:
+
+	```toml
+	GROQ_API_KEY = "your_groq_api_key_here"
+	GROQ_MODEL = "qwen/qwen3.8-27b"
+	```
+
+	Replace the placeholder with your own key in the Streamlit settings form; do not put the real key in GitHub or this README.
+4. Deploy the app. The sample SQLite database is generated on first run, so no local database upload is needed.
+
+The SQLite database on Community Cloud is temporary app storage: demo orders can be lost when the app restarts or redeploys. Use a hosted database if orders need to persist.
+
 ## Notes
 
 - Image search and chat make requests to Groq and require a working API key.
